@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 
 <html>
 
@@ -8,9 +8,137 @@
 
 <body>
 	<!-- the entire body must be written by student -->
-    <script type="text/javascript" src="./script.js">
+    <!-- <script type="text/javascript" src="./script.js">
 </script>
 
 </body>
 
+</html>
+ --> 
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book List</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 30px;
+        background: #f4f4f4;
+    }
+
+    h1 {
+        text-align: center;
+    }
+
+    .form-group {
+        max-width: 500px;
+        margin: auto;
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        box-sizing: border-box;
+    }
+
+    button {
+        padding: 10px 15px;
+        cursor: pointer;
+        border: none;
+        border-radius: 5px;
+    }
+
+    #submit {
+        background: green;
+        color: white;
+        width: 100%;
+    }
+
+    table {
+        width: 100%;
+        margin-top: 20px;
+        border-collapse: collapse;
+        background: white;
+    }
+
+    th, td {
+        border: 1px solid #ddd;
+        padding: 10px;
+        text-align: center;
+    }
+
+    .delete {
+        background: red;
+        color: white;
+        padding: 6px 10px;
+    }
+</style>
+</head>
+<body>
+
+<h1>MyBookList</h1>
+
+<div class="form-group">
+    <input type="text" id="title" placeholder="Book Name">
+    <input type="text" id="author" placeholder="Author Name">
+    <input type="text" id="isbn" placeholder="ISBN Number">
+    <button id="submit">Submit</button>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>ISBN#</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody id="book-list"></tbody>
+</table>
+
+<script>
+document.getElementById("submit").addEventListener("click", function () {
+    let title = document.getElementById("title").value;
+    let author = document.getElementById("author").value;
+    let isbn = document.getElementById("isbn").value;
+
+    if (title === "" || author === "" || isbn === "") {
+        alert("Please fill all fields");
+        return;
+    }
+
+    let table = document.getElementById("book-list");
+
+    let row = document.createElement("tr");
+
+    row.innerHTML = `
+        <td>${title}</td>
+        <td>${author}</td>
+        <td>${isbn}</td>
+        <td><button class="delete">Clear</button></td>
+    `;
+
+    table.appendChild(row);
+
+    document.getElementById("title").value = "";
+    document.getElementById("author").value = "";
+    document.getElementById("isbn").value = "";
+});
+
+document.getElementById("book-list").addEventListener("click", function (e) {
+    if (e.target.classList.contains("delete")) {
+        e.target.parentElement.parentElement.remove();
+    }
+});
+</script>
+
+</body>
 </html>
